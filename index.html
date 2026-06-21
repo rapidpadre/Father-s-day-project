@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Happy Father's Day</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="screen intro-screen is-active" id="introScreen" aria-labelledby="introTitle">
+        <div class="balloon-field" aria-hidden="true">
+          <span class="balloon balloon-red"></span>
+          <span class="balloon balloon-gold"></span>
+          <span class="balloon balloon-blue"></span>
+          <span class="balloon balloon-green"></span>
+          <span class="balloon balloon-coral"></span>
+          <span class="balloon balloon-purple"></span>
+          <span class="balloon balloon-teal"></span>
+          <span class="balloon balloon-pink"></span>
+          <span class="balloon balloon-orange"></span>
+          <span class="balloon balloon-sky"></span>
+        </div>
+
+        <div class="intro-content">
+          <p class="eyebrow">The Durso kids are at your service</p>
+          <h1 id="introTitle">Happy father's day twin!</h1>
+          <button class="primary-button" id="continueButton" type="button">
+            Continue
+          </button>
+        </div>
+      </section>
+
+      <section class="screen breakfast-screen" id="breakfastScreen" aria-labelledby="breakfastTitle">
+        <div class="breakfast-layout">
+          <div class="breakfast-copy">
+            <p class="eyebrow">Step 1</p>
+            <h2 id="breakfastTitle">What do you want for breakfast?</h2>
+            <p class="movie-line">You won't be eating pieces of s### for breakfast</p>
+          </div>
+
+          <form class="breakfast-form" id="breakfastForm">
+            <label class="select-group" for="mainChoice">
+              <span>Main</span>
+              <select id="mainChoice" name="main">
+                <option value="">Pick a main</option>
+                <option>pancakes</option>
+                <option>French toast</option>
+                <option>oatmeal</option>
+                <option>fried eggs</option>
+                <option>omelette</option>
+                <option>scrambled eggs</option>
+              </select>
+            </label>
+
+            <fieldset class="choice-group" id="sideChoices">
+              <legend>Side <span>pick up to two</span></legend>
+              <label class="check-choice">
+                <input type="checkbox" name="side" value="bacon">
+                <span>bacon</span>
+              </label>
+              <label class="check-choice">
+                <input type="checkbox" name="side" value="fruits">
+                <span>fruits</span>
+              </label>
+              <label class="check-choice">
+                <input type="checkbox" name="side" value="hashbrowns">
+                <span>hashbrowns</span>
+              </label>
+              <label class="check-choice">
+                <input type="checkbox" name="side" value="yoghurt">
+                <span>yoghurt</span>
+              </label>
+              <label class="check-choice">
+                <input type="checkbox" name="side" value="ham &amp; Swiss croissant">
+                <span>ham &amp; Swiss croissant</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="choice-group omelette-fixins" id="omeletteFixins" hidden>
+              <legend>Omelette fix-ins</legend>
+              <label class="check-choice">
+                <input type="checkbox" name="fixin" value="cheese">
+                <span>cheese</span>
+              </label>
+              <label class="check-choice">
+                <input type="checkbox" name="fixin" value="tomato">
+                <span>tomato</span>
+              </label>
+              <label class="check-choice">
+                <input type="checkbox" name="fixin" value="mushroom">
+                <span>mushroom</span>
+              </label>
+              <label class="check-choice">
+                <input type="checkbox" name="fixin" value="bacon">
+                <span>bacon</span>
+              </label>
+              <label class="check-choice">
+                <input type="checkbox" name="fixin" value="ham">
+                <span>ham</span>
+              </label>
+              <label class="check-choice">
+                <input type="checkbox" name="fixin" value="spinach">
+                <span>spinach</span>
+              </label>
+            </fieldset>
+
+            <label class="select-group" for="drinkChoice">
+              <span>Drink</span>
+              <select id="drinkChoice" name="drink">
+                <option value="">Pick a drink</option>
+                <option>water</option>
+                <option>orange juice</option>
+                <option>tea</option>
+                <option>smoothie</option>
+                <option>brotein shake</option>
+              </select>
+            </label>
+
+            <div class="order-preview" id="orderPreview" aria-live="polite">
+              Waiting for Dad's breakfast order...
+            </div>
+
+            <button class="primary-button send-button" id="sendOrderButton" type="button">
+              Send order
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
