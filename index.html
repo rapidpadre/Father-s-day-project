@@ -1,14 +1,19 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Basic page setup: lets the browser render the app correctly on phones and computers. -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Happy Father's Day</title>
+
+    <!-- The visual styling lives in styles.css. -->
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
     <main class="app-shell">
+      <!-- First screen: the greeting Dad sees before he starts the breakfast order. -->
       <section class="screen intro-screen is-active" id="introScreen" aria-labelledby="introTitle">
+        <!-- Decorative balloons. They are hidden from screen readers because they are just for fun. -->
         <div class="balloon-field" aria-hidden="true">
           <span class="balloon balloon-red"></span>
           <span class="balloon balloon-gold"></span>
@@ -22,6 +27,7 @@
           <span class="balloon balloon-sky"></span>
         </div>
 
+        <!-- Greeting text and the button that moves to the breakfast screen. -->
         <div class="intro-content">
           <p class="eyebrow">The Durso kids are at your service</p>
           <h1 id="introTitle">Happy father's day twin!</h1>
@@ -31,15 +37,19 @@
         </div>
       </section>
 
+      <!-- Second screen: Dad builds his breakfast order here. -->
       <section class="screen breakfast-screen" id="breakfastScreen" aria-labelledby="breakfastTitle">
         <div class="breakfast-layout">
+          <!-- Left-side copy for the breakfast screen. -->
           <div class="breakfast-copy">
             <p class="eyebrow">Step 1</p>
             <h2 id="breakfastTitle">What do you want for breakfast?</h2>
             <p class="movie-line">You won't be eating pieces of s### for breakfast</p>
           </div>
 
+          <!-- The form stores all of Dad's breakfast choices. app.js reads these values. -->
           <form class="breakfast-form" id="breakfastForm">
+            <!-- Main breakfast choice. Some choices reveal extra options with JavaScript. -->
             <label class="select-group" for="mainChoice">
               <span>Main</span>
               <select id="mainChoice" name="main">
@@ -53,6 +63,19 @@
               </select>
             </label>
 
+            <!-- Egg count starts hidden and appears for fried eggs, omelette, or scrambled eggs. -->
+            <label class="select-group egg-count" id="eggCountGroup" for="eggCount" hidden>
+              <span>How many eggs?</span>
+              <select id="eggCount" name="eggCount">
+                <option value="">Pick an amount</option>
+                <option>1 egg</option>
+                <option>2 eggs</option>
+                <option>3 eggs</option>
+                <option>4 eggs</option>
+              </select>
+            </label>
+
+            <!-- Sides are checkboxes so Dad can choose up to two. JavaScript enforces that limit. -->
             <fieldset class="choice-group" id="sideChoices">
               <legend>Side <span>pick up to two</span></legend>
               <label class="check-choice">
@@ -68,8 +91,8 @@
                 <span>hashbrowns</span>
               </label>
               <label class="check-choice">
-                <input type="checkbox" name="side" value="yoghurt">
-                <span>yoghurt</span>
+                <input type="checkbox" name="side" value="yogurt">
+                <span>yogurt</span>
               </label>
               <label class="check-choice">
                 <input type="checkbox" name="side" value="ham &amp; Swiss croissant">
@@ -77,6 +100,7 @@
               </label>
             </fieldset>
 
+            <!-- Omelette fix-ins start hidden and appear only when Dad picks omelette. -->
             <fieldset class="choice-group omelette-fixins" id="omeletteFixins" hidden>
               <legend>Omelette fix-ins</legend>
               <label class="check-choice">
@@ -105,6 +129,7 @@
               </label>
             </fieldset>
 
+            <!-- Drink choice for the order. -->
             <label class="select-group" for="drinkChoice">
               <span>Drink</span>
               <select id="drinkChoice" name="drink">
@@ -117,10 +142,12 @@
               </select>
             </label>
 
+            <!-- Live preview: app.js updates this whenever Dad changes an option. -->
             <div class="order-preview" id="orderPreview" aria-live="polite">
               Waiting for Dad's breakfast order...
             </div>
 
+            <!-- Opens an email draft with the completed order filled in. -->
             <button class="primary-button send-button" id="sendOrderButton" type="button">
               Send order
             </button>
@@ -129,6 +156,7 @@
       </section>
     </main>
 
+    <!-- The app behavior lives in app.js. -->
     <script src="app.js"></script>
   </body>
 </html>

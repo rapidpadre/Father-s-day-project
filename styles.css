@@ -1,44 +1,54 @@
+/* Shared colors and shadows used throughout the app. Change these to adjust the overall palette. */
 :root {
   color-scheme: light;
-  --ink: #1f2933;
-  --muted: #52606d;
-  --paper: #fffaf0;
+  --ink: #172033;
+  --muted: #475569;
+  --paper: #fff8e7;
   --panel: #ffffff;
-  --accent: #d64545;
-  --accent-dark: #9f2a2a;
+  --accent: #ff3d71;
+  --accent-dark: #c9184a;
   --blue: #2f80ed;
-  --green: #2f9e44;
-  --gold: #f2b705;
-  --shadow: 0 24px 70px rgba(31, 41, 51, 0.18);
+  --green: #00a86b;
+  --gold: #ffc300;
+  --orange: #ff7a00;
+  --purple: #7c3aed;
+  --teal: #00b8d9;
+  --shadow: 0 24px 70px rgba(45, 31, 82, 0.2);
 }
 
+/* Makes element sizing easier to reason about. */
 * {
   box-sizing: border-box;
 }
 
+/* Page background and default text styling. */
 body {
   margin: 0;
   min-height: 100vh;
   font-family: Arial, Helvetica, sans-serif;
   color: var(--ink);
   background:
-    radial-gradient(circle at 20% 18%, rgba(242, 183, 5, 0.18), transparent 30%),
-    radial-gradient(circle at 82% 22%, rgba(47, 128, 237, 0.16), transparent 28%),
-    linear-gradient(135deg, #fff7df 0%, #f6fbff 50%, #fff0ed 100%);
+    radial-gradient(circle at 12% 16%, rgba(255, 195, 0, 0.38), transparent 30%),
+    radial-gradient(circle at 84% 18%, rgba(0, 184, 217, 0.28), transparent 30%),
+    radial-gradient(circle at 72% 86%, rgba(255, 61, 113, 0.24), transparent 34%),
+    linear-gradient(135deg, #fff1a8 0%, #c7f9ff 46%, #ffd6e7 100%);
 }
 
+/* Form controls inherit the same font as the rest of the page. */
 button,
 select,
 input {
   font: inherit;
 }
 
+/* Main wrapper around all screens. */
 .app-shell {
   min-height: 100vh;
   overflow: hidden;
   position: relative;
 }
 
+/* Only one screen is visible at a time. JavaScript moves the is-active class. */
 .screen {
   display: none;
   min-height: 100vh;
@@ -49,11 +59,13 @@ input {
   display: grid;
 }
 
+/* Greeting screen layout. */
 .intro-screen {
   place-items: center;
   position: relative;
 }
 
+/* Keeps the greeting text above the balloons. */
 .intro-content {
   width: min(920px, 100%);
   position: relative;
@@ -62,15 +74,17 @@ input {
   padding: 56px 20px 40px;
 }
 
+/* Small uppercase label text. */
 .eyebrow {
   margin: 0 0 16px;
-  color: var(--accent-dark);
+  color: var(--purple);
   font-size: clamp(0.84rem, 1.8vw, 1rem);
   font-weight: 800;
   letter-spacing: 0;
   text-transform: uppercase;
 }
 
+/* Shared heading reset. */
 h1,
 h2 {
   margin: 0;
@@ -78,18 +92,23 @@ h2 {
   line-height: 1.02;
 }
 
+/* Big first-screen greeting. */
 h1 {
   font-size: clamp(3.2rem, 10vw, 8.8rem);
   max-width: 950px;
   margin-inline: auto;
   text-wrap: balance;
+  color: #19213a;
+  text-shadow: 0 8px 0 rgba(255, 195, 0, 0.38);
 }
 
+/* Breakfast-screen title. */
 h2 {
   font-size: clamp(2.15rem, 5vw, 4.9rem);
   text-wrap: balance;
 }
 
+/* Main button style used for Continue and Send order. */
 .primary-button {
   min-width: 170px;
   min-height: 54px;
@@ -97,24 +116,27 @@ h2 {
   border: 0;
   border-radius: 8px;
   color: #ffffff;
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent), var(--orange));
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 12px 28px rgba(214, 69, 69, 0.28);
+  box-shadow: 0 12px 28px rgba(255, 61, 113, 0.32);
   transition: transform 160ms ease, background 160ms ease;
 }
 
+/* Button hover/focus feedback. */
 .primary-button:hover,
 .primary-button:focus-visible {
-  background: var(--accent-dark);
+  background: linear-gradient(135deg, var(--accent-dark), #e8590c);
   transform: translateY(-2px);
 }
 
+/* Send button fills the form width. */
 .send-button {
   width: 100%;
   margin-top: 0;
 }
 
+/* Balloon container covers the intro screen without blocking clicks. */
 .balloon-field {
   position: absolute;
   inset: 0;
@@ -122,6 +144,7 @@ h2 {
   pointer-events: none;
 }
 
+/* Base balloon shape and floating animation. Individual color classes customize each one. */
 .balloon {
   --float-time: 8s;
   --float-delay: 0s;
@@ -138,6 +161,7 @@ h2 {
   animation-delay: var(--float-delay);
 }
 
+/* Balloon shine. */
 .balloon::before {
   content: "";
   position: absolute;
@@ -150,6 +174,7 @@ h2 {
   transform: rotate(24deg);
 }
 
+/* Balloon string. */
 .balloon::after {
   content: "";
   position: absolute;
@@ -160,6 +185,7 @@ h2 {
   background: rgba(31, 41, 51, 0.34);
 }
 
+/* Each balloon gets a color, position, and slightly different timing. */
 .balloon-red {
   --balloon-color: #e34f4f;
   --float-time: 8.8s;
@@ -229,6 +255,7 @@ h2 {
   left: 94%;
 }
 
+/* Moves balloons upward while gently drifting side to side. */
 @keyframes floatBalloon {
   from {
     transform: translate3d(0, 0, 0) rotate(-5deg);
@@ -243,13 +270,17 @@ h2 {
   }
 }
 
+/* Breakfast screen background. */
 .breakfast-screen {
   align-items: center;
   background:
-    linear-gradient(90deg, rgba(255, 250, 240, 0.88), rgba(246, 251, 255, 0.92)),
-    repeating-linear-gradient(135deg, rgba(214, 69, 69, 0.08) 0 12px, transparent 12px 28px);
+    radial-gradient(circle at 18% 20%, rgba(255, 195, 0, 0.28), transparent 32%),
+    radial-gradient(circle at 88% 78%, rgba(124, 58, 237, 0.2), transparent 30%),
+    linear-gradient(120deg, rgba(255, 247, 199, 0.92), rgba(202, 250, 255, 0.92), rgba(255, 217, 231, 0.92)),
+    repeating-linear-gradient(135deg, rgba(255, 61, 113, 0.12) 0 12px, transparent 12px 28px);
 }
 
+/* Two-column breakfast layout: text on the left, form on the right. */
 .breakfast-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(320px, 520px);
@@ -259,10 +290,12 @@ h2 {
   align-items: start;
 }
 
+/* Slightly lowers the copy to line up nicely with the form. */
 .breakfast-copy {
   padding-top: 16px;
 }
 
+/* Happy Gilmore reference line under the breakfast title. */
 .movie-line {
   max-width: 620px;
   margin: 18px 0 0;
@@ -271,17 +304,19 @@ h2 {
   line-height: 1.45;
 }
 
+/* Form card that contains all breakfast controls. */
 .breakfast-form {
   display: grid;
   gap: 18px;
   width: 100%;
   padding: clamp(20px, 4vw, 30px);
-  border: 1px solid rgba(31, 41, 51, 0.12);
+  border: 2px solid rgba(255, 195, 0, 0.62);
   border-radius: 8px;
   background: var(--panel);
   box-shadow: var(--shadow);
 }
 
+/* Shared layout for dropdown groups and checkbox groups. */
 .select-group,
 .choice-group {
   display: grid;
@@ -289,57 +324,69 @@ h2 {
   font-weight: 800;
 }
 
+/* Small labels above controls. */
 .select-group span,
 .choice-group legend span {
-  color: var(--muted);
+  color: var(--purple);
   font-size: 0.95rem;
 }
 
+/* Removes default fieldset styling so checkbox groups match the rest of the form. */
 .choice-group {
   margin: 0;
   padding: 0;
   border: 0;
 }
 
+/* Hidden dynamic groups stay truly hidden even though they normally use grid display. */
 .choice-group[hidden] {
   display: none;
 }
 
+.select-group[hidden] {
+  display: none;
+}
+
+/* Checkbox group title. */
 .choice-group legend {
   margin: 0 0 8px;
   padding: 0;
-  color: var(--muted);
+  color: var(--purple);
   font-size: 0.95rem;
 }
 
+/* Individual checkbox rows. */
 .check-choice {
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 42px;
   padding: 10px 12px;
-  border: 1px solid rgba(31, 41, 51, 0.16);
+  border: 1px solid rgba(47, 128, 237, 0.28);
   border-radius: 8px;
-  background: #ffffff;
+  background: linear-gradient(135deg, #ffffff, #f2fbff);
   cursor: pointer;
 }
 
+/* Makes checkbox controls easier to tap and keeps their color on theme. */
 .check-choice input {
   width: 18px;
   height: 18px;
-  accent-color: var(--accent);
+  accent-color: var(--purple);
 }
 
+/* Disabled side choices appear faded once Dad has picked two sides. */
 .check-choice:has(input:disabled) {
   color: var(--muted);
   cursor: not-allowed;
   opacity: 0.58;
 }
 
+/* Dropdown styling. */
 select {
   width: 100%;
   min-height: 52px;
-  border: 1px solid rgba(31, 41, 51, 0.22);
+  border: 2px solid rgba(0, 184, 217, 0.32);
   border-radius: 8px;
   padding: 0 14px;
   color: var(--ink);
@@ -347,21 +394,24 @@ select {
   cursor: pointer;
 }
 
+/* Clear keyboard focus styling for dropdowns. */
 select:focus-visible {
   outline: 3px solid rgba(47, 128, 237, 0.28);
   border-color: var(--blue);
 }
 
+/* Live order summary box. */
 .order-preview {
   min-height: 64px;
   padding: 16px;
   border-radius: 8px;
   color: var(--ink);
-  background: #fff7df;
-  border: 1px solid rgba(242, 183, 5, 0.44);
+  background: linear-gradient(135deg, #fff1a8, #d7fbff);
+  border: 2px solid rgba(255, 195, 0, 0.72);
   line-height: 1.45;
 }
 
+/* Mobile layout stacks the copy and form into one column. */
 @media (max-width: 760px) {
   .screen {
     padding: 20px;
@@ -381,6 +431,7 @@ select:focus-visible {
   }
 }
 
+/* Respects people who prefer less animation. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
