@@ -9,28 +9,29 @@ This is the Father's Day breakfast webapp.
 - `app.js` controls the screen switching, hidden options, live preview, side limit, and email draft.
 - `README.md` explains how to open and use the app.
 
-## Easiest Way To Open It
+## How To Open It From GitHub.com
 
-1. Open this folder:
-   `C:\Users\henry\OneDrive\Documents\Father's day project`
+### If GitHub Pages Is Turned On
 
-2. Double-click `index.html`.
+1. Open the GitHub Pages link for this project.
 
-3. The webapp should open in your browser.
+2. The webapp should open in your browser.
 
-## If Double-Clicking Does Not Work
+### If GitHub Pages Is Not Turned On
 
-1. Open PowerShell in this folder.
+1. Go to the project on GitHub.com.
 
-2. Run this command:
+2. Click the green `Code` button.
 
-   ```powershell
-   python -m http.server 8000
-   ```
+3. Click `Download ZIP`.
 
-3. Open this link in your browser:
+4. Open the downloaded ZIP file.
 
-   `http://127.0.0.1:8000/`
+5. Click `Extract all`.
+
+6. Open the extracted folder.
+
+7. Double-click `index.html`.
 
 ## How To Use It
 
